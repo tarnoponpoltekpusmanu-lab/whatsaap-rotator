@@ -1,0 +1,115 @@
+<style>
+  /* CORE GUMMY STYLES */
+  .gummy-board { background: var(--bg-panel); border: 4px solid var(--border); border-radius: 3rem; padding: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.1), inset 0 6px 0 var(--bubble-gloss); margin-bottom: 20px; backdrop-filter: blur(10px); }
+  .input-carved { background: var(--bg-input) !important; border: 3px solid var(--border) !important; border-radius: 2rem; padding: 15px 20px; color: var(--text-input) !important; font-weight: 800; width: 100%; outline: none; transition: 0.2s; box-shadow: inset 0 6px 10px rgba(0,0,0,0.15); font-family: 'Quicksand', sans-serif; }
+  .input-carved:focus { border-color: var(--accent-yellow) !important; }
+  .hidden { display: none !important; }
+
+  /* LANDER STYLES */
+  body.hide-sidebar aside, body.hide-sidebar .sidebar, body.hide-sidebar [id*="side-"] { display: none !important; }
+  .lander-container { max-width: 1000px; margin: 0 auto; padding: 20px; color: var(--text-main); position: relative; z-index: 5; text-align: center; }
+  .cta-btn-gummy { background: #ff007f; color: white; font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: 900; padding: 18px 45px; border: 6px solid #fff; border-radius: 50px; cursor: pointer; box-shadow: 0 12px 0 #cc0066, 0 15px 20px rgba(0,0,0,0.3), inset 0 6px 0 rgba(255,255,255,0.3); transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55); margin: 20px 0; text-transform: uppercase; }
+  .cta-btn-gummy:hover { transform: translateY(-5px); background: #ff1493; box-shadow: 0 17px 0 #cc0066, 0 20px 25px rgba(0,0,0,0.4), inset 0 6px 0 rgba(255,255,255,0.4); }
+  .cta-btn-gummy:active { transform: translateY(8px); box-shadow: 0 4px 0 #cc0066, 0 5px 10px rgba(0,0,0,0.2), inset 0 3px 0 rgba(255,255,255,0.3); }
+
+  .lander-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-top: 40px; margin-bottom: 25px; }
+  @media (max-width: 768px) { .lander-grid { grid-template-columns: 1fr; } }
+  .lander-section { border-radius: 2.5rem; padding: 30px; text-align: left; border: 6px solid; box-shadow: 0 10px 0, 0 15px 20px rgba(0,0,0,0.15); transition: transform 0.2s; }
+  .card-color-1 { background: #ffe6f2 !important; border-color: #ff007f !important; color: #222 !important; box-shadow: 0 10px 0 #ff007f, 0 15px 20px rgba(0,0,0,0.15) !important; }
+  .card-color-2 { background: #e6f9ff !important; border-color: #00d6ff !important; color: #222 !important; box-shadow: 0 10px 0 #00d6ff, 0 15px 20px rgba(0,0,0,0.15) !important; }
+  .card-color-3 { background: #fffde6 !important; border-color: #ffce00 !important; color: #222 !important; box-shadow: 0 10px 0 #e6ba00, 0 15px 20px rgba(0,0,0,0.15) !important; }
+  .card-color-4 { background: #e6ffe6 !important; border-color: #24ff00 !important; color: #222 !important; box-shadow: 0 10px 0 #1ec900, 0 15px 20px rgba(0,0,0,0.15) !important; }
+  .lander-section h3 { font-family: 'Fredoka', sans-serif; font-size: 1.8rem; margin-bottom: 15px; border-bottom: 5px dotted rgba(0,0,0,0.2); display: inline-block; padding-bottom: 5px; }
+  .lander-section p { font-size: 1.1rem; line-height: 1.8; font-weight: 600; margin-bottom: 15px; }
+
+  /* APP SPECIFIC STYLES */
+  .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1200px; margin: 0 auto; align-items: start; }
+  @media (max-width: 768px) { .app-grid { grid-template-columns: 1fr; } }
+
+  .cs-row { display: flex; gap: 10px; margin-bottom: 15px; align-items: center; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  .btn-delete-cs { background: #FF006E; color: white; border: 3px solid var(--border); border-bottom: 5px solid rgba(0,0,0,0.3); border-radius: 50%; width: 45px; height: 45px; font-weight: 900; font-size: 1.2rem; cursor: pointer; transition: 0.1s; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 3px 0 rgba(255,255,255,0.3); }
+  .btn-delete-cs:active { transform: translateY(3px); border-bottom-width: 2px; }
+
+  .output-box { background: rgba(0, 187, 249, 0.1); border-color: #00BBF9; text-align: center; }
+  .link-result { font-family: monospace; font-size: 1.2rem; color: #00BBF9 !important; text-align: center; }
+
+  textarea.input-carved { min-height: 150px; resize: none; font-size: 1.2rem; }
+
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.9) translateY(10px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+</style>
+
+<div style="padding: 20px;">
+
+  <div id="view-info">
+    <div class="lander-container">
+      <div style="font-size: 6rem; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.2)); margin-bottom: 10px;">🎯</div>
+      <h1 style="font-family: 'Fredoka', sans-serif; font-size: 4rem; line-height: 1; margin-bottom: 15px; text-transform: uppercase;">
+        {{t.heroTitle}} <br><span style="color: #00BBF9;">{{t.heroSub}}</span>
+      </h1>
+      <p style="font-size: 1.3rem; font-weight: 800; margin-bottom: 30px; opacity: 0.8;">{{t.heroDesc}}</p>
+
+      <button class="cta-btn-gummy cta-go-app">🚀 {{t.startBtn}}</button>
+
+      <div class="lander-grid">
+        <div class="lander-section card-color-1">
+          <h3>💡 {{t.sec1Title}}</h3>
+          <p>{{t.sec1Desc}}</p>
+          <p>{{t.sec1DescExt1}}</p>
+          <p>{{t.sec1DescExt2}}</p>
+        </div>
+        <div class="lander-section card-color-2">
+          <h3>🎯 {{t.sec2Title}}</h3>
+          <p>{{t.sec2Desc}}</p>
+          <p>{{t.sec2DescExt1}}</p>
+          <p>{{t.sec2DescExt2}}</p>
+        </div>
+        <div class="lander-section card-color-3">
+          <h3>⚙️ {{t.sec3Title}}</h3>
+          <p>{{t.sec3Desc}}</p>
+          <p>{{t.sec3DescExt1}}</p>
+          <p>{{t.sec3DescExt2}}</p>
+        </div>
+        <div class="lander-section card-color-4">
+          <h3>📖 {{t.sec4Title}}</h3>
+          <p>{{t.sec4Desc}}</p>
+          <p>{{t.sec4DescExt1}}</p>
+          <p>{{t.sec4DescExt2}}</p>
+        </div>
+      </div>
+
+      <button class="cta-btn-gummy cta-go-app">🔥 {{t.startBtn}}</button>
+    </div>
+  </div>
+
+  <div id="view-app" class="hidden">
+    <div class="app-grid">
+
+      <div class="gummy-board" style="border-color: #FF006E;">
+        <h2 style="font-family: 'Fredoka', sans-serif; font-size: 1.5rem; margin-bottom: 20px; color: #FF006E;">📱 {{t.step1}}</h2>
+        <div id="cs-list-container">
+          </div>
+        <div id="empty-cs" class="hidden" style="text-align: center; opacity: 0.5; padding: 20px;">
+            <div style="font-size: 3rem;">👻</div>
+            <p style="font-weight: 800; font-size: 0.9rem;">{{t.noAdmins}}</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <div class="gummy-board" style="border-color: #FEE440;">
+          <h2 style="font-family: 'Fredoka', sans-serif; font-size: 1.5rem; margin-bottom: 20px; color: #FEE440;">✍️ {{t.step2}}</h2>
+          <textarea id="msg-input" class="input-carved" placeholder="{{t.phMessage}}"></textarea>
+        </div>
+
+        <div id="output-board" class="gummy-board output-box hidden">
+          <h2 style="font-family: 'Fredoka', sans-serif; font-size: 1.5rem; margin-bottom: 20px; color: #00BBF9;">🎯 {{t.step3}}</h2>
+          <input type="text" id="final-link" class="input-carved link-result" readonly>
+          <p style="margin-top: 15px; font-weight: 800; font-size: 0.9rem; opacity: 0.7;">{{t.readyToLaunch}}</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
